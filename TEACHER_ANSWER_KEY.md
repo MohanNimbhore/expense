@@ -9,7 +9,7 @@ Total planted bugs: 30
 | 2 | Script tag loads `scripts.js`, file is `script.js` | Nothing works | Correct the src |
 | 3 | `<label for="amout">` typo | Clicking label does not focus input | `for="amount"` |
 | 4 | Amount input is `type="text"` | Letters accepted | `type="number" min="0" step="0.01"` |
-| 5 | Filter select has `id="filtercat"` | JS `$("filterCat")` is null, init crashes | Use `id="filterCat"` |
+| 5 | Filter select has `id="filterCat"`| JS `$("filterCat")` is null, init crashes | Use `id="filterCat"` |
 | 6 | (Related to 5) Console error "Cannot read properties of null" | App dead on load | Same fix as 5 |
 
 ## CSS (8)

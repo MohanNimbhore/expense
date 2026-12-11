@@ -7,7 +7,11 @@
   --accent: #1f6f55;
   --danger: #b3382c;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, sans-serif;
@@ -15,9 +19,22 @@ body {
   color: var(--ink);
   line-height: 1.5;
 }
-.top { padding: 28px 24px 8px; max-width: 1100px; margin: 0 auto; }
-.top h1 { margin: 0; font-size: 1.8rem; }
-.top p { margin: 4px 0 0; color: var(--muted); }
+
+.top {
+  padding: 28px 24px 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.top p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
 
 .layout {
   display: grid;
@@ -27,6 +44,7 @@ body {
   margin: 16px auto 40px;
   padding: 0 24px;
 }
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -34,10 +52,22 @@ body {
   padding: 20px;
   align-self: start;
 }
-.panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
 
-label { display: block; margin: 12px 0 4px; font-size: .85rem; font-weight: 600; }
-input, select, textarea {
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
   width: 100%;
   padding: 9px 10px;
   border: 1px solid var(--line);
@@ -46,12 +76,30 @@ input, select, textarea {
   background: #fff;
   color: inherit;
 }
-input.invalid-input, textarea.invalid-input { border-color: var(--danger); }
-.error { display: block; min-height: 1em; color: var(--danger); font-size: .78rem; margin-top: 2px; }
 
-.actions { display: flex; gap: 8px; margin-top: 14px; }
+input.invalid,
+textarea.invalid {
+  border-color: var(--danger);
+}
+
+.error {
+  display: block;
+  min-height: 1em;
+  color: var(--danger);
+  font-size: .78rem;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .btn {
-  display: inline-block;
+
+  /* chnaging display inline-block to none to fix the issue of the button not showing up in the UI */
+  display: none;
   padding: 9px 14px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -60,41 +108,148 @@ input.invalid-input, textarea.invalid-input { border-color: var(--danger); }
   cursor: pointer;
   color: var(--ink);
 }
-.btn:hover { background: #eef2ee; }
-.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn.danger { color: var(--danger); border-color: var(--danger); margin-top: 16px; }
-.btn.small { padding: 4px 9px; font-size: .8rem; }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-.stats div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-.stats span { display: block; font-size: .78rem; color: var(--muted); }
-.stats strong { font-size: 1.2rem; }
+.btn:hover {
+  background: #eef2ee;
+}
 
-.filters { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr 1.3fr auto; gap: 8px; margin-bottom: 14px; }
+/* correct primary accent button  */
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: .92rem; }
-th { color: var(--muted); font-weight: 600; font-size: .8rem; }
-.num { text-align: left; }
-td small { display: block; color: var(--muted); }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e3efe9; color: var(--accent); font-size: .78rem; }
-.row-actions { white-space: nowrap; text-align: right; }
-tr .editing { background: #fff8e1; }
-.empty { display: block; text-align: center; color: var(--muted); padding: 24px 0; }
+.btn.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+  margin-top: 16px;
+}
+
+.btn.small {
+  padding: 4px 9px;
+  font-size: .8rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stats div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.stats span {
+  display: block;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.stats strong {
+  font-size: 1.2rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1.3fr 1.3fr auto;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .8rem;
+}
+/* chnging left to right  */
+.num {
+  text-align: right;
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3efe9;
+  color: var(--accent);
+  font-size: .78rem;
+}
+
+.row-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* removing extra sapce from tr.editing and show */
+tr.editing {
+  background: #fff8e1;
+}
+
+/* chnaging display block to none to fix the issue of the button not showing up in the UI */
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 0;
+}
 
 .toast {
-  position: fixed; bottom: 20px; left: 50%;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
   transform: translate(-50%, 20px);
-  background: var(--ink); color: #fff;
-  padding: 10px 16px; border-radius: 6px;
-  opacity: 0; pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
   transition: opacity .2s, transform .2s;
 }
-.toast .show { opacity: 1; transform: translate(-50%, 0); }
+/* removing extra sapce  from toast and show*/
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
 
-@media (max-width: 860) {
-  .layout { grid-template-columns: 1fr; }
-  .filters { grid-template-columns: 1fr 1fr; }
-  .stats { grid-template-columns: 1fr; }
+/* adding px in max width  */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
 }
